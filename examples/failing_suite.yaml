@@ -1,0 +1,10 @@
+# Deliberately broken: the canned reply violates the assertion, so the CLI exits with code 1.
+name: failing-demo
+model: gpt-4o-mini
+cases:
+  - name: wrong-capital
+    prompt: "What is the capital of France? Answer in one word."
+    fake_output: "Lyon"
+    assert:
+      - type: contains
+        value: Paris
