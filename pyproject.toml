@@ -1,0 +1,36 @@
+[project]
+name = "llm-prompt-evals"
+version = "0.1.0"
+description = "Tiny CLI that runs prompt test cases from a YAML file and fails CI when they break."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ujjwal Singh" }]
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml>=6",
+    "jsonschema>=4.18",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+prompt-evals = "prompt_evals.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/prompt_evals"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
